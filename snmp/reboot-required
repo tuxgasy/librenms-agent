@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+################################################################
+# copy this script to /etc/snmp/ and make it executable:       #
+# chmod +x /etc/snmp/reboot-required                           #
+# ------------------------------------------------------------ #
+# edit your snmpd.conf and include:                            #
+# extend reboot-required /etc/snmp/reboot-required             #
+#--------------------------------------------------------------#
+# restart snmpd and activate the app for desired host          #
+#--------------------------------------------------------------#
+# Output: 0 = no reboot needed, 1 = reboot required            #
+# Works out of the box for Debian / Ubuntu based systems.      #
+################################################################
+REBOOT_REQUIRED_FILE='/var/run/reboot-required'
+
+if [ -f "$REBOOT_REQUIRED_FILE" ]; then
+    echo "1"
+else
+    echo "0"
+fi
